@@ -37,6 +37,22 @@ Tested combinations:
 | `ctx.webServer.register` | video/cover routes return 404 | plugin stays inactive instead of failing |
 | `#root` mount point | app UI is not hidden during the boot sequence | missing root is skipped |
 
+## Packaging status
+
+Verified locally:
+
+- every file a git install needs is tracked at HEAD (`package.json`, `index.js`,
+  `client.js`, `cordis.patch.yml`, `locale/*`, `icon.svg`, `index.json`);
+- `package.json` declares `dsh.bundle.patch` and `dsh.client`, and every export
+  the loader resolves exists;
+- `index.json` passes DSH's own `parseMarketIndex` and yields
+  `git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#<commit>`.
+
+Not verified here: the git transport itself (`git clone` needs a named pipe the
+authoring sandbox denies) and a second DSH profile (only `desktop` exists and no
+`dsh` CLI is on PATH). Those two are the first things to check after the first
+push — see the smoke-test commands in the release section of `README.md`.
+
 ## Before you tag a release
 
 1. Install the plugin into a **separate profile** and run it against the DSH version you target.

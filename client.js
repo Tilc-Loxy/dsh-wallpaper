@@ -412,8 +412,10 @@ window.__ModuleLoader__.load({
     }
 
     // ---- three-phase boot sequence (dark → light) -----------------------
-    const BOOT_CN = '深度求索'
-    const BOOT_EN = 'DEEPSEEK HARNESS'
+    // Product wordmark only: no vendor logo or product name is reproduced here.
+    // Change these two constants to put your own name on the splash.
+    const BOOT_CN = '视觉层'
+    const BOOT_EN = 'DSH VISUAL LAYER'
     const BOOT_STEPS = ['TOKENS', 'WALLPAPER', 'LIBRARY']
     const BOOT_CSS = [
       '#dsh-boot{--ink:#fff;--paper:#000;position:fixed;inset:0;z-index:2147483000;overflow:hidden;',

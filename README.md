@@ -2,13 +2,25 @@
 
 把 **本机 Wallpaper Engine** 的视频壁纸（或内置渐变）铺在 DeepSeek Harness 窗口背景上，并为启动加入一段黑白极简的三段式启动动画。原有按键、面板与功能全部保留。
 
+> 本项目是第三方插件，与 DeepSeek 官方无关；启动动画使用自有文案（`视觉层` / `DSH VISUAL LAYER`），不包含任何厂商 logo 或商标素材。
+
+## 平台前提（先看这个）
+
+| 能力 | 前提 |
+|---|---|
+| 视频壁纸 | **Windows** + Steam + 已安装 Wallpaper Engine（读取的是**安装者本机**的库） |
+| 渐变背景 / 启动动画 / 音效 | 任意平台，无额外依赖 |
+| `dsh web` | 扫描发生在 Host 所在机器；远程访问别人的 DSH 会看到**对方的**壁纸库 |
+| macOS / Linux | 只有渐变与启动动画（Wallpaper Engine 不支持这些平台） |
+
+
 ## 功能
 
 - **本机壁纸**：只读扫描 Steam 的 `workshop/content/431960`（创意工坊）、`wallpaper_engine/projects/myprojects`、`projects/defaultprojects`，只列出 Video 类型条目，带封面缩略图。
 - **流式播放**：选中后通过 loopback 路由以字节区间（Range）方式播放，`<video>` 可正常拖进度，7 GB 的片子也能放。
 - **渐变兜底**：不依赖本机文件，永远可用。
 - **面板玻璃化**：通过主题令牌让底色透明、面板半透明、侧边栏单独可调。
-- **启动动画**：黑（品牌）→ 白（圆环校验）→ WELCOME 三段，配 Web Audio 合成的科幻音效；期间隐藏应用界面，结束后淡出到壁纸。
+- **启动动画**：黑（暗场）→ 白（圆环校验）→ WELCOME 三段，配 Web Audio 合成的科幻音效；期间隐藏应用界面，结束后淡出到壁纸。
 - **诊断**：浏览器半会把渲染结果回报给 Host，`GET /dsh-wallpaper/status` 可读，便于无浏览器环境下验证。
 
 ## 安装
@@ -88,9 +100,24 @@ git add index.json && git commit -m "chore: refresh market index"
 
 发 GitHub Release 时把**完整 40 位提交 SHA** 写进说明，用户就能用固定 SHA 安装，并且 DSH 会把它识别为可更新的 Git 安装。npm 发布用 `npm publish --access public`（发布前确认包名未被占用）。
 
+### 冒烟测试（推送后第一件事）
+
+```powershell
+# 1. 用真实 GitHub 源安装（先卸掉本地 link 安装）
+dsh plugin --profile desktop remove dsh-wallpaper
+dsh plugin --profile desktop add "git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#<SHA>"
+
+# 2. 确认三件事：插件出现在 Installed、设置页有四个开关、启动动画能预览
+# 3. 换回开发副本（可选）
+dsh plugin --profile desktop remove dsh-wallpaper
+dsh plugin --profile desktop add "D:/path/to/dsh-wallpaper"
+```
+
+更干净的验证是新建一个空 profile（`dsh plugin --profile smoke add ...`），在自己的日常 profile 上不做任何改动。
+
 ## 商标说明
 
-启动动画的文字锁排（`深度求索` / `DEEPSEEK HARNESS`）是对官方启动画面的致敬，**未包含官方 logo 图形**。若要公开发布，建议改成 `DSH` 或你自己的名字（`client.js` 顶部的 `BOOT_CN` / `BOOT_EN` 常量，一行即可）。本仓库不包含任何 DeepSeek 商标素材，也不分发任何壁纸文件。
+启动动画的文字锁排使用自有文案 `视觉层` / `DSH VISUAL LAYER`，**不包含任何厂商 logo、中文名或商标素材**；`DeepSeek Harness` 仅作为兼容性描述出现在文案与 README 中（指名性使用）。想换成自己的名字，改 `client.js` 顶部的 `BOOT_CN` / `BOOT_EN` 两个常量即可。本仓库也不分发任何壁纸文件。
 
 ## License
 
