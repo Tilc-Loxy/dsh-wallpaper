@@ -7,7 +7,6 @@
  * 40-hex commit; the icon is inlined as a base64 data URL so the index needs no
  * extra file hosting.
  */
-import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,7 +14,32 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 const repo = process.env.DSH_MARKET_REPO ?? 'https://github.com/Tilc-Loxy/dsh-wallpaper'
-const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()
+
+/** Resolve HEAD without spawning git (piped stdio is unavailable in some sandboxes). */
+function resolveCommit() {
+  const override = process.env.DSH_MARKET_COMMIT
+  if (override !== undefined && /^[0-9a-f]{40}$/u.test(override)) return override
+  try {
+    const head = readFileSync(join(root, '.git', 'HEAD'), 'utf8').trim()
+    if (/^[0-9a-f]{40}$/u.test(head)) return head
+    const ref = head.replace(/^ref:\s*/u, '')
+    try {
+      const sha = readFileSync(join(root, '.git', ref), 'utf8').trim()
+      if (/^[0-9a-f]{40}$/u.test(sha)) return sha
+    } catch (error) {
+      const packed = readFileSync(join(root, '.git', 'packed-refs'), 'utf8')
+      for (const line of packed.split('\n')) {
+        const [sha, name] = line.trim().split(/\s+/u)
+        if (name === ref && /^[0-9a-f]{40}$/u.test(sha)) return sha
+      }
+    }
+  } catch (error) {
+    // Fall through to the explicit message below.
+  }
+  throw new Error('cannot resolve HEAD; pass DSH_MARKET_COMMIT=<40-hex-commit>')
+}
+
+const commit = resolveCommit()
 const icon = 'data:image/svg+xml;base64,' + readFileSync(join(root, 'icon.svg')).toString('base64')
 const published = Math.floor(Date.now() / 1000)
 

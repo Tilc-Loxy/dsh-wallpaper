@@ -13,20 +13,28 @@
 
 ## 安装
 
-插件市场里点安装，或命令行任选一种：
-
 ```bash
-# 1. 固定到某个提交（推荐，可被 DSH 识别为可更新）
-dsh plugin --profile desktop add "git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#<40-char-commit-sha>"
+# 1. 固定到某个提交（推荐，DSH 会把它识别为可更新的 Git 安装）
+dsh plugin --profile desktop add "git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#782b3ab6aa266c5c0faef9f636e0985cff6bfd3e"
 
-# 2. npm（如果已发布）
-dsh plugin --profile desktop add dsh-wallpaper
+# 2. 插件市场（添加本仓库的索引源后，在 Discover 里点安装）
+#    https://tilc-loxy.github.io/dsh-wallpaper/index.json
 
 # 3. 本地目录（开发用，link 方式）
 dsh plugin --profile desktop add "D:/path/to/dsh-wallpaper"
 ```
 
 装完在 **插件 → Installed → 壁纸** 里启用；设置区在插件详情页的描述下方。
+
+### 插件市场索引
+
+`index.json` 是本仓库的 format-1 市场索引，用 `node scripts/make-index.mjs` 生成（自动填入当前提交与内联图标），已通过 DSH 自带的 `parseMarketIndex` 校验。托管到 GitHub Pages 后，在 **插件 → Discover → 添加索引源** 里填：
+
+```text
+https://tilc-loxy.github.io/dsh-wallpaper/index.json
+```
+
+索引必须直接返回 200（不跟随重定向），GitHub Pages 满足这个要求。
 
 ## 使用
 
@@ -72,6 +80,10 @@ git tag v0.1.0 && git push origin v0.1.0
 # 1) 改代码 → 2) 更新 CHANGELOG.md 与 package.json version
 # 3) 在独立 profile 里实测 → 4) 提交、打 tag、推送
 git tag v0.2.0 && git push origin v0.2.0
+
+# 5) 重新生成市场索引并提交（索引会钉住上一步的提交）
+node scripts/make-index.mjs
+git add index.json && git commit -m "chore: refresh market index"
 ```
 
 发 GitHub Release 时把**完整 40 位提交 SHA** 写进说明，用户就能用固定 SHA 安装，并且 DSH 会把它识别为可更新的 Git 安装。npm 发布用 `npm publish --access public`（发布前确认包名未被占用）。
