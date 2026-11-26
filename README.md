@@ -1,0 +1,85 @@
+# dsh-wallpaper
+
+把 **本机 Wallpaper Engine** 的视频壁纸（或内置渐变）铺在 DeepSeek Harness 窗口背景上，并为启动加入一段黑白极简的三段式启动动画。原有按键、面板与功能全部保留。
+
+## 功能
+
+- **本机壁纸**：只读扫描 Steam 的 `workshop/content/431960`（创意工坊）、`wallpaper_engine/projects/myprojects`、`projects/defaultprojects`，只列出 Video 类型条目，带封面缩略图。
+- **流式播放**：选中后通过 loopback 路由以字节区间（Range）方式播放，`<video>` 可正常拖进度，7 GB 的片子也能放。
+- **渐变兜底**：不依赖本机文件，永远可用。
+- **面板玻璃化**：通过主题令牌让底色透明、面板半透明、侧边栏单独可调。
+- **启动动画**：黑（品牌）→ 白（圆环校验）→ WELCOME 三段，配 Web Audio 合成的科幻音效；期间隐藏应用界面，结束后淡出到壁纸。
+- **诊断**：浏览器半会把渲染结果回报给 Host，`GET /dsh-wallpaper/status` 可读，便于无浏览器环境下验证。
+
+## 安装
+
+插件市场里点安装，或命令行任选一种：
+
+```bash
+# 1. 固定到某个提交（推荐，可被 DSH 识别为可更新）
+dsh plugin --profile desktop add "git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#<40-char-commit-sha>"
+
+# 2. npm（如果已发布）
+dsh plugin --profile desktop add dsh-wallpaper
+
+# 3. 本地目录（开发用，link 方式）
+dsh plugin --profile desktop add "D:/path/to/dsh-wallpaper"
+```
+
+装完在 **插件 → Installed → 壁纸** 里启用；设置区在插件详情页的描述下方。
+
+## 使用
+
+| 控件 | 作用 |
+|---|---|
+| 渐变预设 | 不依赖本机文件的兜底背景 |
+| 视频网格 | 本机 Wallpaper Engine 的可播放条目 |
+| 壁纸暗化 | 叠在壁纸上的黑色遮罩强度 |
+| 面板不透明度 | 卡片/输入框等面板（默认 62%） |
+| 侧边栏不透明度 | 左右侧栏（默认 35%） |
+| 启动动画 / 音效 / 忽略减少动效 / 预览 | 启动序列相关 |
+
+系统开启「减少动效」时，启动动画默认仍然播放（可用「忽略减少动效」关闭）。
+
+## 隐私与成本
+
+不上传、不下载、无遥测、不请求任何模型。视频与封面字节只在 `127.0.0.1` 上从你的磁盘流到你的窗口，**不消耗 token，也不产生外部流量**。
+
+## 兼容性
+
+见 [COMPATIBILITY.md](COMPATIBILITY.md)。插件**故意不声明 `engines.dsh`**：DSH 走 nightly 的 RC 频道，semver 的预发布规则会让任何范围在下一个 `0.2.3-rc.1` 上失效，从而让插件在自动更新后被直接禁用。取而代之的是运行期自检与版本日志（`[wallpaper] v0.1.0 ready · desktop`），以及 `GET /dsh-wallpaper/status` 的渲染诊断。
+
+## 已知限制
+
+- 只支持 Wallpaper Engine **Video** 类型；Scene（`scene.pkg`）与 Web（`index.html`）无法播放（渲染器是 WPE 私有的）。
+- 创意工坊条目不会被复制或分发；使用范围以 Steam 创意工坊协议与条目作者许可为准。
+- 视频静音；窗口失焦不会自动暂停（后续版本）。
+- 启动动画只在窗口显示后生效——桌面端窗口在页面加载完成后才显示，所以它看起来就是开机第一帧，但它无法覆盖窗口出现之前的那段。
+- 桌面端 **F5 不会刷新页面**，验证启动动画请完全退出并重开 DSH，或用设置页的「预览启动动画」。
+
+## 发布流程（维护者）
+
+```bash
+# 首次
+git init -b main
+git add .
+git commit -m "feat: wallpaper plugin 0.1.0"
+git remote add origin https://github.com/Tilc-Loxy/dsh-wallpaper.git
+git push -u origin main
+git tag v0.1.0 && git push origin v0.1.0
+
+# 之后每次内容更新
+# 1) 改代码 → 2) 更新 CHANGELOG.md 与 package.json version
+# 3) 在独立 profile 里实测 → 4) 提交、打 tag、推送
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+发 GitHub Release 时把**完整 40 位提交 SHA** 写进说明，用户就能用固定 SHA 安装，并且 DSH 会把它识别为可更新的 Git 安装。npm 发布用 `npm publish --access public`（发布前确认包名未被占用）。
+
+## 商标说明
+
+启动动画的文字锁排（`深度求索` / `DEEPSEEK HARNESS`）是对官方启动画面的致敬，**未包含官方 logo 图形**。若要公开发布，建议改成 `DSH` 或你自己的名字（`client.js` 顶部的 `BOOT_CN` / `BOOT_EN` 常量，一行即可）。本仓库不包含任何 DeepSeek 商标素材，也不分发任何壁纸文件。
+
+## License
+
+MIT，见 [LICENSE](LICENSE)。

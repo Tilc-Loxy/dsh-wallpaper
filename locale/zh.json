@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "壁纸",
+    "description": "把本机 Wallpaper Engine 的视频壁纸（或内置渐变）铺在 DeepSeek Harness 窗口背景上，原界面按键与功能保持不变。只读本机 Wallpaper Engine 库：不上传、不下载、不请求模型。仅支持 Video 类型，Scene 与 Web 类型无法播放。"
+  }
+}

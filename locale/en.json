@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Wallpaper",
+    "description": "Paints a local Wallpaper Engine video (or a built-in gradient) behind the DeepSeek Harness window, and keeps every control and shortcut in place. Reads your own Wallpaper Engine library read-only: nothing is uploaded, downloaded, or sent to a model. Only the Video type can play; Scene and Web wallpapers are not supported."
+  }
+}
