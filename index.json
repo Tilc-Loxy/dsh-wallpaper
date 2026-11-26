@@ -51,11 +51,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1795685810,
+          "publishTimestamp": 1795686152,
           "source": {
             "type": "git",
             "url": "https://github.com/Tilc-Loxy/dsh-wallpaper",
-            "commit": "782b3ab6aa266c5c0faef9f636e0985cff6bfd3e"
+            "commit": "d9fd468f9132c94803f80baed0b589f7f2cdfabe"
           },
           "engines": {}
         }
