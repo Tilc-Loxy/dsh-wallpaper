@@ -1,4 +1,4 @@
-﻿# dsh-wallpaper
+# dsh-wallpaper
 
 把 **本机 Wallpaper Engine** 的视频壁纸（或内置渐变）铺在 DeepSeek Harness 窗口背景上，并为启动加入一段黑白极简的三段式启动动画。原有按键、面板与功能全部保留。
 

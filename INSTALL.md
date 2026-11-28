@@ -1,4 +1,4 @@
-﻿# 安装 / Install
+# 安装 / Install
 
 `dsh-wallpaper` 是一个 DSH 插件 bundle（含 Host + 浏览器两半），不需要本地构建。
 
