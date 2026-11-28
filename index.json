@@ -36,7 +36,7 @@
       "repository": {
         "url": "https://github.com/Tilc-Loxy/dsh-wallpaper"
       },
-      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2Ij4KICA8cmVjdCB4PSI2Ljc1IiB5PSI5LjI1IiB3aWR0aD0iMjIuNSIgaGVpZ2h0PSIxNy41IiByeD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I2ZmQ0IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxjaXJjbGUgY3g9IjEzLjc1IiBjeT0iMTUuNSIgcj0iMiIgZmlsbD0iIzNiNmZkNCIvPgogIDxwYXRoIGQ9Ik04LjUgMjQuMjUgTDE1IDE3Ljc1IEwxOS43NSAyMi41IEwyMy4yNSAxOSBMMjcuNSAyMy4yNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I2ZmQ0IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2Ij4NCiAgPHJlY3QgeD0iNi43NSIgeT0iOS4yNSIgd2lkdGg9IjIyLjUiIGhlaWdodD0iMTcuNSIgcng9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNiNmZkNCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4NCiAgPGNpcmNsZSBjeD0iMTMuNzUiIGN5PSIxNS41IiByPSIyIiBmaWxsPSIjM2I2ZmQ0Ii8+DQogIDxwYXRoIGQ9Ik04LjUgMjQuMjUgTDE1IDE3Ljc1IEwxOS43NSAyMi41IEwyMy4yNSAxOSBMMjcuNSAyMy4yNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I2ZmQ0IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQo8L3N2Zz4NCg==",
       "metadata": {
         "category": "appearance",
         "keywords": [
@@ -50,12 +50,12 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1795686152,
+          "version": "0.2.0",
+          "publishTimestamp": 1795858763,
           "source": {
             "type": "git",
             "url": "https://github.com/Tilc-Loxy/dsh-wallpaper",
-            "commit": "d9fd468f9132c94803f80baed0b589f7f2cdfabe"
+            "commit": "3b145aca3f546e7eaefd5330165891c1c137626f"
           },
           "engines": {}
         }
