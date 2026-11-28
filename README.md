@@ -73,6 +73,49 @@ https://tilc-loxy.github.io/dsh-wallpaper/index.json
 
 不上传、不下载、无遥测、不请求任何模型。视频与封面字节只在 `127.0.0.1` 上从你的磁盘流到你的窗口，**不消耗 token，也不产生外部流量**。
 
+## 更新
+
+DSH 能不能自动发现新版本，取决于用户当初的安装方式：
+
+| 安装方式 | 能否发现新版本 | 升级动作 |
+|---|---|---|
+| 市场索引（Discover 安装） | ✅ 卡片显示 **Update available** | 点一次 **Update** |
+| GitHub 直装（`git+…#sha`） | ⚠️ 只有索引里列出新版本时才会提示 | 一键 Update，或手动重装 |
+| npm 安装 | ✅ 插件页 **Versions** 区自动检查注册表 | 点 **Update** |
+| 本地目录（`link:`） | ❌ 无更新概念 | 无（跟随工作区） |
+
+没有索引、也还没发 npm 时，用户只能手动重装：
+
+```cmd
+dsh plugin --profile desktop remove dsh-wallpaper
+dsh plugin --profile desktop add "git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#<新SHA>"
+```
+
+**升级不会丢设置**：壁纸选择、滑块、启动动画/音效开关、自定义视频与图片都存在浏览器（`localStorage` + `IndexedDB`），替换包甚至卸载重装都保留。
+
+### 发版 checklist（维护者）
+
+```cmd
+rem ① 先把功能改动提交掉
+git add -A
+git commit -m "feat: ..."
+
+rem ② 升版本 + 自动提交 + 打 tag（patch / minor / major）
+node scripts\release.mjs minor "这次改了什么"
+
+rem ③ 推送代码与 tag
+git push
+git push origin v0.2.0
+
+rem ④ 刷新市场索引（钉住刚才那个提交），再提交
+node scripts\make-index.mjs
+git add index.json
+git commit -m "chore: refresh market index"
+git push
+```
+
+**第 ④ 步不能省**：索引里钉的是提交 SHA，不重跑的话市场里的"更新"仍指向旧版本，用户永远收不到提示。
+
 ## 兼容性
 
 见 [COMPATIBILITY.md](COMPATIBILITY.md)。插件**故意不声明 `engines.dsh`**：DSH 走 nightly 的 RC 频道，semver 的预发布规则会让任何范围在下一个 `0.2.3-rc.1` 上失效，从而让插件在自动更新后被直接禁用。取而代之的是运行期自检与版本日志（`[wallpaper] v0.1.0 ready · desktop`），以及 `GET /dsh-wallpaper/status` 的渲染诊断。
