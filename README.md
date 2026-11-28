@@ -86,33 +86,7 @@ DSH 能不能自动发现新版本，取决于用户当初的安装方式：
 
 没有索引、也还没发 npm 时，用户只能手动重装：
 
-```cmd
-dsh plugin --profile desktop remove dsh-wallpaper
-dsh plugin --profile desktop add "git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#<新SHA>"
-```
 
-**升级不会丢设置**：壁纸选择、滑块、启动动画/音效开关、自定义视频与图片都存在浏览器（`localStorage` + `IndexedDB`），替换包甚至卸载重装都保留。
-
-### 发版 checklist（维护者）
-
-```cmd
-rem ① 先把功能改动提交掉
-git add -A
-git commit -m "feat: ..."
-
-rem ② 升版本 + 自动提交 + 打 tag（patch / minor / major）
-node scripts\release.mjs minor "这次改了什么"
-
-rem ③ 推送代码与 tag
-git push
-git push origin v0.2.0
-
-rem ④ 刷新市场索引（钉住刚才那个提交），再提交
-node scripts\make-index.mjs
-git add index.json
-git commit -m "chore: refresh market index"
-git push
-```
 
 **第 ④ 步不能省**：索引里钉的是提交 SHA，不重跑的话市场里的"更新"仍指向旧版本，用户永远收不到提示。
 
@@ -128,43 +102,8 @@ git push
 - 启动动画只在窗口显示后生效——桌面端窗口在页面加载完成后才显示，所以它看起来就是开机第一帧，但它无法覆盖窗口出现之前的那段。
 - 桌面端 **F5 不会刷新页面**，验证启动动画请完全退出并重开 DSH，或用设置页的「预览启动动画」。
 
-## 发布流程（维护者）
 
-```bash
-# 首次
-git init -b main
-git add .
-git commit -m "feat: wallpaper plugin 0.1.0"
-git remote add origin https://github.com/Tilc-Loxy/dsh-wallpaper.git
-git push -u origin main
-git tag v0.1.0 && git push origin v0.1.0
 
-# 之后每次内容更新
-# 1) 改代码 → 2) 更新 CHANGELOG.md 与 package.json version
-# 3) 在独立 profile 里实测 → 4) 提交、打 tag、推送
-git tag v0.2.0 && git push origin v0.2.0
-
-# 5) 重新生成市场索引并提交（索引会钉住上一步的提交）
-node scripts/make-index.mjs
-git add index.json && git commit -m "chore: refresh market index"
-```
-
-发 GitHub Release 时把**完整 40 位提交 SHA** 写进说明，用户就能用固定 SHA 安装，并且 DSH 会把它识别为可更新的 Git 安装。npm 发布用 `npm publish --access public`（发布前确认包名未被占用）。
-
-### 冒烟测试（推送后第一件事）
-
-```powershell
-# 1. 用真实 GitHub 源安装（先卸掉本地 link 安装）
-dsh plugin --profile desktop remove dsh-wallpaper
-dsh plugin --profile desktop add "git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#<SHA>"
-
-# 2. 确认三件事：插件出现在 Installed、设置页有四个开关、启动动画能预览
-# 3. 换回开发副本（可选）
-dsh plugin --profile desktop remove dsh-wallpaper
-dsh plugin --profile desktop add "D:/path/to/dsh-wallpaper"
-```
-
-更干净的验证是新建一个空 profile（`dsh plugin --profile smoke add ...`），在自己的日常 profile 上不做任何改动。
 
 ## 商标说明
 
