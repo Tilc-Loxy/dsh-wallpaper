@@ -1,6 +1,6 @@
-{
+﻿{
   "name": "dsh-wallpaper",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Use a local Wallpaper Engine video, or a built-in gradient, as the DSH background.",
   "type": "module",

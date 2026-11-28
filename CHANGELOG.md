@@ -1,4 +1,9 @@
-# Changelog
+﻿# Changelog
+
+## 0.2.1
+
+- Renamed the plugin to **Tily壁纸 / Tily Wallpaper** (was 壁纸 / Wallpaper) and
+  refreshed the description to mention custom local files.
 
 ## 0.2.0
 
