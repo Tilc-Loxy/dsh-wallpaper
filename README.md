@@ -27,7 +27,7 @@
 
 **最省事：把这句话发给任何带 `plugin_manager` 工具的 DSH agent：**
 
-> 装这个 DSH 插件：`git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#62a1e41f31dcf9e8780df889f032b7f2f5d1408d`
+> 装这个 DSH 插件：`git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#2d3ba5d891f27cb8876a9f40284a180dfcc774cd`
 
 英文版、含失败兜底的完整说明见 [INSTALL.md](INSTALL.md)。
 
@@ -35,7 +35,7 @@
 
 ```bash
 # 1. 固定到某个提交（推荐，DSH 会把它识别为可更新的 Git 安装）
-dsh plugin --profile desktop add "git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#62a1e41f31dcf9e8780df889f032b7f2f5d1408d"
+dsh plugin --profile desktop add "git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#2d3ba5d891f27cb8876a9f40284a180dfcc774cd"
 
 # 2. 插件市场（添加本仓库的索引源后，在 Discover 里点安装）
 #    https://tilc-loxy.github.io/dsh-wallpaper/index.json
