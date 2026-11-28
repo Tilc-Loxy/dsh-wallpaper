@@ -1,4 +1,4 @@
-# 安装 / Install
+﻿# 安装 / Install
 
 `dsh-wallpaper` 是一个 DSH 插件 bundle（含 Host + 浏览器两半），不需要本地构建。
 
@@ -6,15 +6,15 @@
 
 **中文（推荐）**
 
-> 用 plugin_manager 工具的 install_bundle 安装这个 spec：`git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#d9fd468f9132c94803f80baed0b589f7f2cdfabe` —— 它是 DSH 插件 bundle。装完确认返回的 `application` 是 `applied`，然后告诉我它在插件页的位置、以及四个开关（启动动画 / 音效 / 忽略减少动效 / 预览）在哪。
+> 用 plugin_manager 工具的 install_bundle 安装这个 spec：`git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#3b145aca3f546e7eaefd5330165891c1c137626f` —— 它是 DSH 插件 bundle。装完确认返回的 `application` 是 `applied`，然后告诉我它在插件页的位置、以及四个开关（启动动画 / 音效 / 忽略减少动效 / 预览）在哪。
 
 **English**
 
-> Install this DSH plugin bundle with the `plugin_manager` tool, action `install_bundle`, spec `git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#d9fd468f9132c94803f80baed0b589f7f2cdfabe`. Confirm the result's `application` is `applied`, then tell me where it appears in the Plugins page and where the four switches are.
+> Install this DSH plugin bundle with the `plugin_manager` tool, action `install_bundle`, spec `git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#3b145aca3f546e7eaefd5330165891c1c137626f`. Confirm the result's `application` is `applied`, then tell me where it appears in the Plugins page and where the four switches are.
 
 **更短的版本**
 
-> 装这个 DSH 插件：`git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#d9fd468f9132c94803f80baed0b589f7f2cdfabe`
+> 装这个 DSH 插件：`git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#3b145aca3f546e7eaefd5330165891c1c137626f`
 
 ## 对方需要什么
 
@@ -27,7 +27,7 @@
 ## 手动安装
 
 ```bash
-dsh plugin --profile desktop add "git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#d9fd468f9132c94803f80baed0b589f7f2cdfabe"
+dsh plugin --profile desktop add "git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#3b145aca3f546e7eaefd5330165891c1c137626f"
 ```
 
 或在 DSH 里：插件 → Add plugin → 粘贴 spec → 安装。

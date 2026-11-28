@@ -1,4 +1,4 @@
-# dsh-wallpaper
+﻿# dsh-wallpaper
 
 把 **本机 Wallpaper Engine** 的视频壁纸（或内置渐变）铺在 DeepSeek Harness 窗口背景上，并为启动加入一段黑白极简的三段式启动动画。原有按键、面板与功能全部保留。
 
@@ -27,7 +27,7 @@
 
 **最省事：把这句话发给任何带 `plugin_manager` 工具的 DSH agent：**
 
-> 装这个 DSH 插件：`git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#d9fd468f9132c94803f80baed0b589f7f2cdfabe`
+> 装这个 DSH 插件：`git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#3b145aca3f546e7eaefd5330165891c1c137626f`
 
 英文版、含失败兜底的完整说明见 [INSTALL.md](INSTALL.md)。
 
@@ -35,7 +35,7 @@
 
 ```bash
 # 1. 固定到某个提交（推荐，DSH 会把它识别为可更新的 Git 安装）
-dsh plugin --profile desktop add "git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#d9fd468f9132c94803f80baed0b589f7f2cdfabe"
+dsh plugin --profile desktop add "git+https://github.com/Tilc-Loxy/dsh-wallpaper.git#3b145aca3f546e7eaefd5330165891c1c137626f"
 
 # 2. 插件市场（添加本仓库的索引源后，在 Discover 里点安装）
 #    https://tilc-loxy.github.io/dsh-wallpaper/index.json
